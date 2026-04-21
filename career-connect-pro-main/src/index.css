@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* HireHub Design System — Naukri-inspired professional job marketplace.
+   All colors MUST be HSL. Tokens drive every component.
+*/
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 210 40% 99%;
+    --foreground: 212 100% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 212 100% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 212 100% 12%;
+
+    /* Brand — Professional Navy */
+    --primary: 211 100% 18%;            /* #002f5d */
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 211 100% 28%;
+
+    /* Action Blue */
+    --accent: 207 100% 43%;             /* #0078db */
+    --accent-foreground: 0 0% 100%;
+    --accent-soft: 207 100% 96%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 211 100% 18%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 71% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --gold: 43 96% 52%;
+    --gold-foreground: 211 100% 12%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 207 100% 43%;
+
+    --radius: 0.625rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(211 100% 14%) 0%, hsl(211 100% 22%) 50%, hsl(207 100% 30%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(207 100% 43%), hsl(207 100% 55%));
+    --gradient-gold: linear-gradient(135deg, hsl(43 96% 52%), hsl(38 92% 50%));
+    --gradient-subtle: linear-gradient(180deg, hsl(207 100% 98%), hsl(0 0% 100%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(211 100% 18% / 0.05);
+    --shadow-card: 0 2px 8px -2px hsl(211 100% 18% / 0.08), 0 1px 3px -1px hsl(211 100% 18% / 0.06);
+    --shadow-elevated: 0 12px 32px -8px hsl(211 100% 18% / 0.18);
+    --shadow-accent: 0 8px 24px -8px hsl(207 100% 43% / 0.45);
+    --shadow-gold: 0 0 0 2px hsl(43 96% 52% / 0.4), 0 8px 24px -8px hsl(43 96% 52% / 0.4);
+
+    /* Motion */
+    --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 212 100% 12%;
+    --sidebar-primary: 211 100% 18%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 207 100% 96%;
+    --sidebar-accent-foreground: 211 100% 18%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 207 100% 43%;
+  }
+
+  .dark {
+    --background: 212 60% 6%;
+    --foreground: 210 40% 98%;
+    --card: 212 50% 9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 212 50% 9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 207 100% 55%;
+    --primary-foreground: 211 100% 8%;
+    --primary-glow: 207 100% 65%;
+    --accent: 207 100% 55%;
+    --accent-foreground: 211 100% 8%;
+    --accent-soft: 211 60% 15%;
+    --secondary: 212 40% 14%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 212 40% 14%;
+    --muted-foreground: 215 20% 65%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 212 40% 18%;
+    --input: 212 40% 18%;
+    --ring: 207 100% 55%;
+    --sidebar-background: 212 50% 9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 207 100% 55%;
+    --sidebar-primary-foreground: 211 100% 8%;
+    --sidebar-accent: 212 40% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 212 40% 18%;
+    --sidebar-ring: 207 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3, h4 {
+    @apply tracking-tight;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-gradient-accent { background: var(--gradient-accent); }
+  .bg-gradient-gold { background: var(--gradient-gold); }
+  .bg-gradient-subtle { background: var(--gradient-subtle); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elevated { box-shadow: var(--shadow-elevated); }
+  .shadow-accent { box-shadow: var(--shadow-accent); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .transition-base { transition: all var(--transition-base); }
+  .transition-spring { transition: all var(--transition-spring); }
+}
